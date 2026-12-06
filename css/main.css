@@ -13,11 +13,11 @@
 	font-size: 24px;
 	margin-bottom: 24px;
 }
-#landing a         { color: #0000cc; }
+#landing a         { color: #0000cc; text-decoration: none; }
 #landing a:visited { color: #551a8b; }
-#landing a:hover   { text-decoration: none; }
+#landing a:hover   { text-decoration: underline; }
 
-/* links on the left, about box on the right; about box on top on phones */
+/* links on the left, ascii art on the right; art on top on phones */
 #landing-body {
 	display: flex;
 	align-items: flex-start;
@@ -30,79 +30,61 @@
 	padding-left: 0;
 	margin: 0 0 20px 0;
 }
-/* infobox: photo + caption, gray section header, text */
-#about {
+#landing-art-wrap {
 	order: 2;
-	flex: 0 0 280px;
+	flex: 0 0 auto;
+}
+#landing-art {
 	margin: 0;
-	padding: 6px;
+	padding: 0;
+	min-width: 26ch;
+	min-height: 10.5em;
+	font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 	font-size: 13px;
-	line-height: 1.45;
+	line-height: 1.15;
 	color: #202122;
+	white-space: pre;
+	background: none;
+	border: none;
 }
-#about p { margin: 0; }
-#about img {
-	display: block;
-	width: 100%;
-	height: auto;
-	margin: 0 0 2px;
+#landing-art .landing-apple {
+	color: #c62828;
+	font-weight: 700;
 }
-#about img[hidden] { display: none; }
-#about .about-caption {
-	text-align: center;
-	font-size: 12.5px;
-	line-height: 1.35;
-	padding: 0 4px;
-	margin-bottom: 6px;
+#landing-art-credit {
+	margin: 0.35em 0 0;
+	font-size: 11px;
+	line-height: 1.3;
+	color: var(--text-muted, #666);
 }
-#about .about-header {
-	background: var(--box-header);
-	font-weight: bold;
-	text-align: center;
-	padding: 2px 4px;
-	margin-bottom: 4px;
-}
-#about .about-text { padding: 0 4px 2px; }
 
 @media screen and (max-width: 600px) {
 	#landing-body { flex-direction: column; gap: 16px; }
-	#about { order: 0; flex: none; width: 100%; box-sizing: border-box; }
-	#about img { max-width: 360px; margin: 0 auto 2px; }
+	#landing-art-wrap { order: 0; }
 }
 #landing ul#links > li { padding-bottom: 1px; line-height: 1.35; }
 #landing ul#links > li#contact { padding-top: 4px; }
 #copy-email { font-family: var(--font-serif); font-size: 17px; }
 
-#copy-status {
-	margin-left: 8px;
-	font-size: var(--size-small);
-	color: var(--text-muted);
-	opacity: 0;
-	transition: opacity 0.3s ease;
+/* Links as a CLI-style tree */
+#links .link-tree-label {
+	color: #666;
 }
-#copy-status.visible { opacity: 1; }
-
-/* Links dropdown: options slide open and push the email down */
-#links .dropdown .arrow {
-	margin-left: 5px;
-	color: var(--text-muted);
-}
-#links .dropdown .arrow::after { content: '\25BE'; }
-#links .dropdown-content {
+#links .link-tree-list {
 	list-style: none;
 	margin: 0;
-	padding: 0 0 0 1em;
-	max-height: 0;
-	overflow: hidden;
-	opacity: 0;
-	transition: max-height 0.5s ease, opacity 0.8s ease;
+	padding: 0;
 }
-#links .dropdown-content li { padding: 1px 0 0; line-height: 1.35; }
-#links .dropdown.open .dropdown-content { max-height: 120px; opacity: 1; }
-#links .dropdown.open .arrow::after { content: '\25B4'; }
-@media (hover: hover) {
-	#links .dropdown:hover .dropdown-content { max-height: 120px; opacity: 1; }
-	#links .dropdown:hover .arrow::after { content: '\25B4'; }
+#links .link-tree-list li {
+	padding: 0;
+	line-height: 1.35;
+}
+#links .link-tree-list li::before {
+	content: '├── ';
+	color: #666;
+}
+#links .link-tree-list li:last-child::before {
+	content: '└── ';
 }
 
 /* ===================================================================
@@ -126,6 +108,9 @@
 	display: inline;
 	padding-right: 10px;
 }
+#papers .pub-links a         { color: #0000cc; text-decoration: none; }
+#papers .pub-links a:visited { color: #551a8b; }
+#papers .pub-links a:hover   { text-decoration: underline; }
 
 #papers .unpublished { margin: 20px 0 0; }
 #papers .unpublished .paper-row {

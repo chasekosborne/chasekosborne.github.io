@@ -86,7 +86,7 @@
             <li id='crumb-tag' class='hidden'></li>
         </ul>
         <div class='cl-header-right'>
-            <a href='research.html'>research</a> &middot; <a href='mailto:cosbor22@kent.edu'>email</a>
+            <a href='research.html'>research</a> &middot; <a href='mailto:cosbor22@kent.edu' data-email='cosbor22@kent.edu' title='Click to copy'>email</a>
         </div>
     </div>
 
@@ -132,7 +132,19 @@
             </li>
             -->
 
-            <!-- Hidden: 2025 Putnam Exam | A1
+            <li class='cl-row blog-post' data-tags='projects'>
+                <div class='cl-row-side'>
+                    <span class='cl-date'>Dec 6, 2026</span>
+                    <ul class='cl-tags'>
+                        <li class='cl-meta'>projects</li>
+                    </ul>
+                </div>
+                <div class='cl-row-main'>
+                    <a class='cl-title' href="blog/can-we-see-proteins-bind.html">Can We See Proteins Bind to One Another?</a>
+                    <p class='cl-desc'>Revisiting my old undergrad research project in biophysics.</p>
+                </div>
+            </li>
+
             <li class='cl-row blog-post' data-tags='topics'>
                 <div class='cl-row-side'>
                     <span class='cl-date'>Dec 6, 2025</span>
@@ -145,7 +157,6 @@
                     <p class='cl-desc'>A formal solution to Problem A1 from the 2025 Putnam Mathematical Competition.</p>
                 </div>
             </li>
-            -->
 
             <li class='cl-row blog-post' data-tags='topics'>
                 <div class='cl-row-side'>
@@ -231,13 +242,6 @@
         <li id='no-results' class='cl-empty hidden'>Nothing found. Try a different search.</li>
     </ul>
 
-    <div class='cl-footer'>
-        &copy; Chase K. Osborne
-        <ul>
-            <li><a href='index.html'>home</a></li>
-            <li><a href='research.html'>research</a></li>
-        </ul>
-    </div>
 </div>
 
 <script>
@@ -323,5 +327,6 @@
         render();
     });
 </script>
+<script src='js/copy-email.js'></script>
 </body>
 </html>

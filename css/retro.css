@@ -50,8 +50,8 @@ body {
 	font-size: var(--size-base);
 	line-height: 1.5;
 }
-a       { color: var(--link); text-decoration: underline; }
-a:hover { color: var(--link-hover); text-decoration: none; }
+a       { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
 
 h1, h2, h3, h4, h5, h6 {
 	font-family: var(--font-serif);
@@ -350,6 +350,22 @@ pre {
 }
 .cl-input:focus { outline: none; border-color: rgba(0, 0, 0, 0.4); background: #fff; }
 .cl-input::placeholder { color: var(--text-faint); }
+
+/* "copied to clipboard" note shown after a click-to-copy email link */
+.copy-status {
+	margin-left: 6px;
+	font-size: var(--size-small);
+	color: var(--text-muted);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	white-space: nowrap;
+}
+.copy-status.visible { opacity: 1; }
+
+/* links without a .copy-status note flash green instead */
+a[data-email] { transition: color 0.4s ease; }
+a[data-email].copied,
+.cl-header .cl-header-right a[data-email].copied { color: #1a7f37; }
 
 /* footer */
 .cl-footer {

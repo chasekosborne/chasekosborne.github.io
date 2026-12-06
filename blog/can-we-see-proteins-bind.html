@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Can We See Proteins Bind to One Another?</title>
+    <meta charset='UTF-8'>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
+
+    <meta name='description' content='Revisiting my old undergrad research project in biophysics.'>
+    <meta name='author' content='Chase K Osborne'>
+    <link rel='canonical' href='https://chasekosborne.github.io/blog/can-we-see-proteins-bind.html' />
+
+    <meta property='og:type' content='article'>
+    <meta property='og:title' content='Can We See Proteins Bind to One Another?'>
+    <meta property='og:description' content='Revisiting my old undergrad research project in biophysics.'>
+    <meta property='og:site_name' content='Chase K Osborne'>
+
+    <link href='../css/blog.css' rel='stylesheet'/>
+    <link href='../css/blog-sidebar.css' rel='stylesheet'/>
+    <link rel='shortcut icon' href='../image/favicon/favicon.png' />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.0-rc.1/dist/katex.min.css" integrity="sha384-D+9gmBxUQogRLqvARvNLmA9hS2x//eK1FhVb9PiU86gmcrBrJAQT8okdJ4LMp2uv" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.10.0-rc.1/dist/katex.min.js" integrity="sha384-483A6DwYfKeDa0Q52fJmxFXkcPCFfnXMoXblOkJ4JcA8zATN6Tm78UNL72AKk+0O" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.0-rc.1/dist/contrib/auto-render.min.js" integrity="sha384-yACMu8JWxKzSp/C1YV86pzGiQ/l1YUfE8oPuahJQxzehAjEt2GiQuy/BIvl9KyeF" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+</head>
+<body>
+<div class='cl-page post-topbar'>
+    <div class='cl-header'>
+        <a class='cl-logo' href='../index.html'>Chase K. Osborne</a>
+        <ul class='cl-breadcrumbs'>
+            <li><a href='../index.html'>home</a></li>
+            <li><a href='../blog.html'>blog</a></li>
+            <li>Can We See Proteins Bind to One Another?</li>
+        </ul>
+        <div class='cl-header-right'>
+            <a href='../research.html'>research</a> &middot; <a href='mailto:cosbor22@kent.edu' data-email='cosbor22@kent.edu' title='Click to copy'>email</a>
+        </div>
+    </div>
+</div>
+<div class='content'>
+    <div class='wp-rail'>
+        <div id='blog-sidebar-container' class='blog-sidebar-container'></div>
+    </div>
+    <ul class='wp-tabs'>
+        <li class='selected'><a href='can-we-see-proteins-bind.html'>Article</a></li>
+        <li class='spacer'></li>
+        <li class='selected'><a href='can-we-see-proteins-bind.html'>Read</a></li>
+        <li><a href='https://github.com/chasekosborne/chasekosborne.github.io/blob/main/blog/can-we-see-proteins-bind.html' target='_blank'>View source</a></li>
+    </ul>
+    <div class='wp-catlinks'><b>Categories:</b> <a href='../blog.html?tag=projects'>Projects</a><a href='../blog.html'>Blog posts</a></div>
+
+    <div class='front-matter'>
+        <div class='wrap'>
+            <h1>Can We See Proteins Bind to One Another?</h1>
+            <h4>Revisiting my old undergrad research project in biophysics.</h4>
+            <div class='bylines'>
+                <div class='byline'>
+                    <h3>Published</h3>
+                    <p>6 December 2026</p>
+                </div>
+            </div>
+            <div class='clear'></div>
+        </div>
+    </div>
+
+    <div class='wrap article'>
+        <h2 id="technical-difficulties">Preface</h2>
+        <p>
+            Physics has always been a bit of an obsession for me, as someone that can be somewhat of a perfectionist at times. I want to do justice for the work that I share publicly, and with this work sitting at
+            the forefront of any résumé. I wanted this post to articulate plainly the answer to <i>'What did I actually do in that time?'</i>
+        </p>
+        <p>
+            Ultimately, I consider this post as a deliverable to myself of that work. Though, for the reader, my undergraduate advisor had this quote they often liked to use "If you can't be a shining example, At least be a horrible warning", so for anyone looking to work on this particular problem themselves, perhaps you can look at it as one of the two.
+        </p>
+
+        <h2 id="technical-difficulties">Introduction</h2>
+        <p>
+            Proteins serve as one of the fundamental building blocks of life, and serve a variety of purposes within any living organism, I don't want to spend much time on the biology, so I will leave it up to the discretion of the reader to
+            determine the exact processes you can find these proteins present, as there are many. 
+        </p>
+        <p>
+            Proteins exist as a chain of smaller molecules known as amino acids, which are held together by peptide bonds. Whats interesting about proteins is that no matter how long this amino acid chain is, we can generally expect only 20
+            different types of amino acids to be present within any protein. 
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/peptide_bond_ballstick.png" alt="Ball-and-stick model of a dipeptide with the peptide bond highlighted" style="width: 100%; display: block; margin: 0 auto;" />
+            <div class="caption">
+                <span class="caption-label">Figure 1.</span> TODO caption — e.g. ball-and-stick model of two amino acids (alanine–alanine) linked by a peptide bond (highlighted), the covalent linkage that joins residues into a polypeptide chain.
+            </div>
+        </div>
+        <div class="figure">
+            <img src="../image/proteins/amino_acids.png" alt="Skeletal structures of the 20 standard amino acids" style="width: 100%; display: block; margin: 0 auto;" />
+            <div class="caption">
+                <span class="caption-label">Figure 2.</span> TODO caption — e.g. the twenty standard amino acids that make up proteins, shown as skeletal formulas with their three-letter and one-letter codes.
+            </div>
+        </div>
+        <p>
+            What's even more interesting is this amino acid sequence can largely determine it's structure and by property function for a particular protein.<sup class='wp-cite'><a href='#ref-1'>[1]</a></sup> This made the goal of determining the structure of these proteins incredibly valuable, as there were many practical medical purposes that this kind of work could benefit from (more on that later). Much of this work started in late 2023, right around the time of major breakthroughs in determining this structure, mainly through the software AlphaFold,<sup class='wp-cite'><a href='#ref-2'>[2]</a></sup> and RoseTTAFold.<sup class='wp-cite'><a href='#ref-3'>[3]</a></sup>
+        </p>
+        <p>
+            Naturally, much of my initial research involved playing around with this kind of software.
+        </p>
+        <h2 id="technical-difficulties">Motivation</h2>
+        <p>
+            For the most of my time as an undergraduate, I had worked in a lab in the Computer Science department at Kent State under Prof. Ruoming Jin, who was largely invested into AI at this time. This had given me a great opportunity to collaborate on this project with Prof. Chih-Chih Su at Case Western University, where I was responsible for getting the lab at Case Western started on generating novel proteins. 
+        </p>    
+        <p>
+            To be specific, I was given a particular section of a protein that our newly generated protein should effectively be able to latch onto, we called this particular kind of protein a binder. Which ties into why we would want to do something like this in the first place. 
+        </p>
+        <h3>Checkpoint Kinase 1 (CHK-1) </h3>
+        <p>
+            Checkpoint kinase 1 is a protein involved in what is known as the <i>Cell cycle checkpoint</i>, in plain terms, it is responsible for checking to make sure your cells do not have any damaged DNA, and repairing any damaged DNA that is found during cell division. Naturally, this is an incredibly important step for any eukaryote, as it is the step most important in cancer prevention.<sup class='wp-cite'><a href='#ref-4'>[4]</a></sup>
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/chk1_pathway.svg" alt="Simplified ATR–Chk1 DNA-damage checkpoint pathway leading to G2/M arrest" style="width: 100%; display: block; margin: 0 auto; background: transparent;" />
+            <div class="caption">
+                <span class="caption-label">Figure 3.</span> Simplified ATR–Chk1 response to DNA damage: Chk1 blocks Cdc25C so CDK1/Cyclin B stays inactive, producing G2/M arrest while repair proceeds. Concept adapted from Chaudhary et al. (2013).<sup class='wp-cite'><a href='#ref-4'>[4]</a></sup>
+            </div>
+        </div>
+        <p>
+            Our goal was to take this protein alongside a 'motif' or a protein segment which we know will bind to this protein, and design a binder for a particular site on the original protein (highlighted in blue), we call this protein for which we want to bind to the 'target' protein.
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/chk1_target_motif.png" alt="CHK1 target protein with binding motif highlighted in blue" style="width: 100%; display: block; margin: 0 auto;" />
+            <div class="caption">
+                <span class="caption-label">Figure 4.</span> TODO caption — e.g. the CHK1 target (tan) with the binding motif highlighted in blue.
+            </div>
+        </div>
+        <p>
+            After playing around with AlphaFold for some time, I was, through a RoseTTAFold software known as RF-Diffusion, generate about 100 candidate binders, one of which I will share here.
+        </p>
+        <div class="figure">
+            <div class="pausable-gif" title="Click to pause">
+                <video src="../image/proteins/chk1_scaffold_spin.mp4" autoplay muted loop playsinline preload="auto" aria-label="Camera spin of an RF-Diffusion candidate binder docked to CHK1"></video>
+            </div>
+            <div class="caption">
+                <span class="caption-label">Figure 5.</span> One RF-Diffusion candidate binder (teal) docked to the CHK1 target (orange), shown as a seamless camera spin of the designed scaffold complex. Click the figure to pause or play.
+            </div>
+        </div>
+        <p>
+            I would end up doing the same song and dance for another protein Apolipoprotein H, or B2GP1 for short, a protein involved in regulation of blood clotting.<sup class='wp-cite'><a href='#ref-5'>[5]</a></sup> Ultimately these would be used to create these proteins in lab. Which now raises a great question to segue into the thesis of this post: How can we check if these proteins are actually bound together in a sample?
+        </p>
+        <h2 id="technical-difficulties">Detecting Bound Proteins</h2>
+        <p>    
+            This is incredibly difficult to answer in the way we did it (more on that later), but for the sake of outlining my work, we will setup the problem:
+        </p>
+        <h3>The Problem</h3>
+        <p>
+            Our lab was provided a very large dataset of positions, and orientations of 3 particular types of proteins, which were labelled CP, C3, and CX. These protein types sat in the sample in orders of a thousand up to one-hundered thousand for a single type of protein. Our goal was to determine whether or not two proteins in the sample were bound together. 
+        </p>
+        <div class="figure">
+            <div class="figure-panel-grid">
+                <div class="figure-panel">
+                    <div class="figure-panel-label">CP</div>
+                    <div class="figure-panel-row">
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/CP_cryosparc_P17_J931_007_volume_map_slice_xy.png" alt="CP volume map, central XY slice" />
+                            <figcaption>XY slice</figcaption>
+                        </figure>
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/CP_cryosparc_P17_J931_007_volume_map_slice_xz.png" alt="CP volume map, central XZ slice" />
+                            <figcaption>XZ slice</figcaption>
+                        </figure>
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/CP_cryosparc_P17_J931_007_volume_map_slice_yz.png" alt="CP volume map, central YZ slice" />
+                            <figcaption>YZ slice</figcaption>
+                        </figure>
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/CP_cryosparc_P17_J931_007_volume_map_mip_z.png" alt="CP volume map, Z max-intensity projection" />
+                            <figcaption>Z MIP</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <div class="figure-panel">
+                    <div class="figure-panel-label">C3</div>
+                    <div class="figure-panel-row">
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/C3_cryosparc_P17_J930_006_volume_map_slice_xy.png" alt="C3 volume map, central XY slice" />
+                            <figcaption>XY slice</figcaption>
+                        </figure>
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/C3_cryosparc_P17_J930_006_volume_map_slice_xz.png" alt="C3 volume map, central XZ slice" />
+                            <figcaption>XZ slice</figcaption>
+                        </figure>
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/C3_cryosparc_P17_J930_006_volume_map_slice_yz.png" alt="C3 volume map, central YZ slice" />
+                            <figcaption>YZ slice</figcaption>
+                        </figure>
+                        <figure class="figure-panel-item">
+                            <img src="../image/proteins/cryoem/C3_cryosparc_P17_J930_006_volume_map_mip_z.png" alt="C3 volume map, Z max-intensity projection" />
+                            <figcaption>Z MIP</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+            <div class="caption">
+                <span class="caption-label">Figure 6.</span> Cryo-EM volume maps for the CP and C3 proteins (planar slices and a Z max-intensity projection). Each map is a single averaged 3D reconstruction, not a field of many particles in the sample. Maps courtesy of Chih-Chih Su’s lab, Department of Pharmacology, School of Medicine, Case Western University.
+            </div>
+        </div>
+        <p>
+            Now the first important quantitative detail about this setup is the geometry of the sample, this data was gathered from a method known as Cryogenic Electron Microscopy (or Cryo-EM for short). The details of the sample setup were crucial to accurately depicting the behavior of proteins in this sample. Essentially, a sample looks like a small, very think disc, containing sqaure patches of a carbon film that contain holes about 1-3 microns in diameter, these holes contain fluid that holds these proteins suspended, only about 300 to 400 angstroms in thickness at a given point within a particular circular sample (See Figure 7.). An electron microscope is then pointed on a sample, and projected onto a detector where we can view the 2D projected image (See Figure 6).
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/cryoem_sample_geometry.png" alt="Cryo-EM sample geometry from the 3 mm grid down to particle dimensions in thin vitreous ice" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                <span class="caption-label">Figure 7.</span> Geometry of a cryo-EM sample. <b>A</b> A ~3&nbsp;mm grid. <b>B</b> A square patch of carbon film with regular holes. <b>C</b> One hole (~1–3&nbsp;μm) containing suspended particles. <b>D</b> Cross-section of the thin supercooled vitreous ice layer (~300–400&nbsp;Å). <b>E</b> A representative particle from this dataset, ceruloplasmin (CP), at ~100&nbsp;Å across (typical protein sizes here are ~80–150&nbsp;Å — well below the ice thickness).
+            </div>
+        </div>
+        <p>
+            As I'd mentioned earlier, the fact that we only have a 2D image to work with, makes this task incredibly difficult to do, since the sample thickness is larger than the protein size. We will go in detail into what was attempted to resolve this issue.
+        </p>
+        <h3>Early Attempts</h3>
+        By suggestion from my advisor, I first started off with a simple geometric model, a simple 2D box of variable length, and a number of circles, uniformly random within that box, without overlap. What was the average distance between circles in that box?
+
+        <p>
+            It's a fairly simple model, (what we would unfortunately find to be too simple), but was a great start and an honestly good question to try and tackle. If you have some basic geometry, probability, and calculus under your belt, this is an honestly fun problem to try and solve.
+        </p>
+        <p>
+            My solution started from two geometric constraints: centers must stay at least a distance $r$ from every wall (so each disk fits in the box), and at least $2r$ apart from one another (no overlap).
+            That leaves an accessible region of size $a\times b$ with $a=L_x-2r$ and $b=L_y-2r$ (Figure&nbsp;8).
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/hard_disks_box.svg" alt="Rectangular box with two non-overlapping circles and an inner accessible region for centers" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                <span class="caption-label">Figure 8.</span> Hard-disk setup in a box of size $L_x\times L_y$. Centers are confined to the accessible rectangle of size $a\times b$, and must remain at least $2r$ apart.
+            </div>
+        </div>
+
+        <h4>Results in 2D and 3D</h4>
+        <p>
+            Neglect non-overlap for a moment and place two centers independently and uniformly in the accessible region.
+            For a square of side $L$ (so $a=L-2r$), the mean pairwise distance has the closed form
+        </p>
+        $$
+        \mathbb{E}[D]_{2\mathrm{D}}
+        =
+        \frac{2+\sqrt{2}+5\ln(1+\sqrt{2})}{15}\,a
+        \approx 0.5214\,a.
+        $$
+        <p>
+            The same construction in a cube gives
+        </p>
+        $$
+        \mathbb{E}[D]_{3\mathrm{D}}
+        \approx 0.6617\,a.
+        $$
+        <p>
+            Enforcing $D\geq 2r$ for two particles only shifts these means upward slightly when $r\ll L$; for many particles at higher packing fraction the exact answer needs Monte Carlo over the hard-disk / hard-sphere configuration space.
+            In the dilute limit $r/L\to 0$, the unconstrained constants above are the right leading answer for the mean pairwise distance $\overline{D}$ among $N$ particles as well.
+        </p>
+
+        <h4>How the distances are distributed</h4>
+        <p>
+            The mean however, doesn't give the full picture.
+            The full null distribution of the pairwise distance $D$ (again for two independent uniform centers, scaled by $a$) is supported on $[0,\sqrt{2}\,a]$ in 2D and $[0,\sqrt{3}\,a]$ in 3D.
+            Both densities rise from the origin, peak below the mean, and fall to zero at the box diagonal. The 3D law is shifted toward larger separations, which is why its mean sits higher (Figure&nbsp;9).
+            Hard core exclusion simply removes the near-contact mass below $2r$ and renormalizes what remains.
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/pairwise_distance_pdf.svg" alt="Probability densities of pairwise distance in a unit square and unit cube" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                <span class="caption-label">Figure 9.</span> Probability density of the pairwise distance between two independent uniform points in a square (2D) and a cube (3D), in units of the accessible side length $a=L-2r$. Dashed lines mark the means $\approx 0.521\,a$ and $\approx 0.662\,a$.
+            </div>
+        </div>
+
+        <p>
+            There is a deeper issue with treating this as a literal model of the sample.
+            Once non-overlap is taken seriously, centers <i>cannot</i> be independently and uniformly placed: each particle excludes a neighborhood of radius $2r$, so the joint law is correlated, not a product of uniforms.
+            Uniform placement is only a dilute approximation.
+        </p>
+        <p>
+            Real proteins in a cryo-EM sample are still further from that idealization.
+            A Gaussian kernel density estimate over the measured particle positions makes this obvious (Figure&nbsp;10): the proteins sit in a roughly circular hole of ice, with density falling off toward the carbon edge and fluctuating inside the hole — not a flat field of uniform points in a rectangle.
+            They also disperse with respect to the air water interfaces, can adsorb or prefer particular orientations, and are shaped by blotting, freezing, and local ice thickness.
+            So the geometric model is a useful warm up for what “average distance” means, but asking whether proteins are actually bound needs a numerical comparison against the measured positions, not this null alone.
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/protein_density_kde_circular.png" alt="Gaussian density estimate of particle positions showing a circular sample hole" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption" style="margin-bottom: 1em;">
+                <span class="caption-label">Figure 10.</span> Gaussian kernel density estimate of particle positions in the cryo-EM dataset. <b>Left:</b> 3D surface of the estimated density. <b>Right:</b> $xy$ projection. The circular support of the hole is clear, and the density inside it is mottled rather than uniform.
+            </div>
+            <img src="../image/proteins/protein_density_kde_field.png" alt="Gaussian density estimate of another field with edge depletion and non-uniform interior" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                Another field from the same kind of estimate: density drops near the boundary and varies across the interior, again far from a uniform box model.
+            </div>
+        </div>
+        <h3 id="neighbor-counting">Numerical Approach</h3>
+        <p>
+            The actual question on the cryo-EM data was simpler to state than to settle:
+            given hundreds of thousands of labeled particle centroids (CP, C3, Cx), do any two types sit unusually close more often than chance?
+            In plain terms, I treated each protein as a point, picked a search radius $r$, and counted how many “target” proteins of one type fell within that ball around each “reference” protein of another type.
+            I then asked how many references had exactly $0$, $1$, $2$, ... neighbours of the target type, and compared those counts to what you would get if the same points were reshuffled under a model where proteins are uniformly distributed (I also call this complete spatial randomness, or CSR for short). A $z$-score then says how many standard deviations the real count sits from the CSR model's mean.
+        </p>
+
+        <h4>A preliminary 2D model</h4>
+        <p>
+            The Cryo-EM data contains exclusively 2D projections, so the first pass used only the $(x,y)$ coordinates.
+            That analysis looked almost too tidy: observed neighbour fractions tracked the simulation to within a fraction of a percent across CP, C3, and Cx at several cutoffs (Figure&nbsp;11).
+            Projecting a thin but still three-dimensional ice slab onto a plane shortens many true distances, so pairs that were never close in 3D can look close in 2D, as mentioned earlier.
+            This systematically inflated clustering statistics and can reject CSR for the wrong reason.
+            Even though the data matched our CSR model within an acceptable window, the 2D agreement with a 2D null is not strong evidence of binding and a 2D excess would not have been trustworthy either, this was also done for far too small a radius to have given confident results.
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/interaction_counts_2d.png" alt="2D neighbour counts versus CSR simulation across protein pairs and radii" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption" style="margin-bottom: 1em;">
+                <span class="caption-label">Figure 11a.</span> 2D neighbour counts for the “exactly one neighbour” bin vs. a CSR simulation, at search radii $0.5$–$2$&nbsp;Å. Real counts (blue) sit on top of the simulated means (grey) for every ordered pair among \{C3, CP, Cx\}.
+            </div>
+            <img src="../image/proteins/interaction_diff_heatmap_2d.svg" alt="Heatmap of 2D real minus simulation percentage-point differences" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                <span class="caption-label">Figure 11b.</span> Same 2D comparison as percentage-point differences (real $-$ sim). Deviations stay within a few tenths of a percent — visually “too tidy,” and geometrically suspect for the reasons above.
+            </div>
+        </div>
+
+        <h4>The 3D model</h4>
+        <p>
+            The 3D model needed first to adress the largest issue with the data given: How do we determine a z-coordinate?
+            This z-coordinate was taken as the mean of the two fitted defocus values (astigmatism from the lens within an electron microscope splits defocus into $U$ and $V$ in our data).
+            Geometrically that choice is natural (Figure&nbsp;12): defocus is the distance from a particle to the objective’s focal plane, so particles higher or lower in the ice report different $\Delta f$, and averaging the two defocus values recovers a height that approximately yields a physical distance while cancelling the directional split.
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/defocus_z_geometry.svg" alt="Geometry relating particle height in ice to defocus, and averaging of astigmatic defocus U and V" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                <span class="caption-label">Figure 12.</span> Why defocus stands in for $z$. <b>A</b> In a side view of the column, $\Delta f$ is the distance from each particle to the objective focal plane, so height in the ice shifts the reported defocus. <b>B</b> Astigmatism focuses the $U$ and $V$ meridians at different distances (elliptical CTF rings); $z\approx(\Delta f_U+\Delta f_V)/2$ averages that directional split, while $|\Delta f_U-\Delta f_V|$ is optical asymmetry rather than height.
+            </div>
+        </div>
+        $$
+        \begin{aligned}
+        x &= X_{\mathrm{coord}} + X_{\mathrm{origin}},\\
+        y &= Y_{\mathrm{coord}} + Y_{\mathrm{origin}},\\
+        z &= \frac{\Delta f_{U} + \Delta f_{V}}{2}.
+        \end{aligned}
+        $$
+        <p>
+            In code, that is exactly
+            <code>_rlnCoordinateX + _rlnOriginX</code>,
+            <code>_rlnCoordinateY + _rlnOriginY</code>, and
+            <code>(_rlnDefocusU + _rlnDefocusV) / 2</code>.
+            For the neighbour search, $(x,y)$ were then scaled into ångströms by a size factor of $s\approx 1.07$, while $z$ was left untouched:
+        </p>
+        $$
+        (x_{\mathrm{A}},\, y_{\mathrm{A}},\, z_{\mathrm{A}})
+        =
+        (s\,x,\; s\,y,\; z),
+        $$
+        <p>
+            where the subscript $\mathrm{A}$ means ångströms.
+        </p>
+        <h2 id="technical-difficulties">Results</h2>
+        <h3>3D Reconstruction</h3>
+        <p>
+            The same neighbour count test was run in 3D over radii from $1.5$ to $12$&nbsp;nm for every ordered pair among C3, CP, and Cx.
+            Before masking, edge correction, and multiple testing control, several pairs looked wildly non-random — $z$-scores in the tens for some CP–Cx and CP–CP bins (Figure&nbsp;13a).
+            After the full filtering pipeline those apparent signals collapse: the observed counts sit inside the Monte Carlo $95\%$ envelope for essentially every pair and radius (Figure&nbsp;13b), and the $z$-score map for “exactly one neighbour” is mostly mild (Figure&nbsp;14).
+            In other words, once you stop letting the hole boundary and multiple comparisons manufacture significance, the cloud is consistent with spatial randomness at these length scales.
+            That does not prove proteins never bind; it simply conveys that any binding that is present is too rare or too weak for this statistic, on this dataset, with this uncertain $z$, to detect.
+        </p>
+        <div class="figure">
+            <img src="../image/proteins/interaction_counts_unfiltered.png" alt="Unfiltered neighbour counts versus CSR null with confidence envelope" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption" style="margin-bottom: 1em;">
+                <span class="caption-label">Figure 13a.</span> Unfiltered neighbour counts vs.\ a Monte Carlo CSR null (shaded $95\%$ envelope). Several series leave the envelope and look spuriously interactive.
+            </div>
+            <img src="../image/proteins/interaction_counts_filtered.png" alt="Filtered neighbour counts versus CSR null with confidence envelope" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                <span class="caption-label">Figure 13b.</span> Same comparison after spatial masking, edge correction, and multiple-testing control — the apparent excesses disappear.
+            </div>
+        </div>
+        <div class="figure">
+            <img src="../image/proteins/interaction_zscore_heatmap.svg" alt="Heatmap of z-scores for exactly one neighbour across protein pairs and radii" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
+            <div class="caption">
+                <span class="caption-label">Figure 14.</span> Filtered 3D $z$-scores for the “exactly one neighbour” bin across protein-type pairs and search radii. A few cells flirt with $|z|\sim 2$–$4$; none survive as a coherent binding signature across radii once the full correction pipeline is taken seriously.
+            </div>
+        </div>
+        <h3>Discussion</h3>
+
+        <p>
+            That most immediate problem to me is the scale problem.
+            Defocus is a CTF parameter tied to distance from the focal plane, not a surveyed height inside the ice. Using $(\Delta f_U+\Delta f_V)/2$ as $z$ assumes that defocus differences equal physical $\Delta z$ in the same units as $s\,x$ and $s\,y$.
+            In the pipeline this was written as <code>z * 1</code> with an explicit note that a $z$ conversion might be needed, and none was applied (see <a href="https://github.com/chasekosborne/Protein-Cluster-Analysis" target="_blank">Github repo</a> for source code).
+            Given all of this, the 3D point cloud is $(x,y)$ on a calibrated lateral scale, plus a defocus derived height whose absolute ångström scale may be wrong (stretched, compressed, or offset), even if the relative ordering of particles along $z$ is roughly right.
+        </p>
+        <p>
+            Ultimately, this problem seems to boil down to the fact that, experimentally, a single untilted exposure does not give a tomographic $z$ in any case.
+            Per-particle defocus can at best proxy relative height within a thin slab. local ice thickness, CTF-fit noise, and that missing $z$ conversion all mean ångström accurate 3D neighbour distances, and therefore which pairs fall inside a ball of radius $r$, are not something this measurement can claim with confidence.
+        </p>
+
+        <h3>Related Work</h3>
+        <p>
+            <!-- Template: expand these paragraphs as you sharpen the argument. -->
+            In my opinion, one of the biggest pitfalls of this work comes from the fact that it is  entirely statistical. Neighbour counts against a CSR null ask whether positions fall outside of some random window; they do not estimate an interaction potential, a binding free energy, or any other physical observable.
+            Binding affinities are usually quantified by a dissociation constant $K_{\mathrm{d}}$, and both binding and nonbinding interactions by the second osmotic virial coefficient $B_2$, which relates microscopic pair interactions to the macroscopic osmotic pressure of the solution.<sup class='wp-cite'><a href='#ref-6'>[6]</a></sup>
+            To me, this thermodynamic language is the natural next step if the goal is to say something about binding rather than only about clustering relative to chance.
+        </p>
+        <p>
+            Again, on the experimental end, a closer physical route is cryogenic electron tomography.
+            With true 3D particle coordinates from tomograms one can compute the radial distribution function and the potential of mean force directly, and from spatial fluctuations recover these so-called Kirkwood-Buff integrals and $B_2$. The previously mentioned quantities that have been shown to match independent solution measurements such as analytical ultracentrifugation.<sup class='wp-cite'><a href='#ref-7'>[7]</a></sup>
+            In other words, cryo-ET can turn a point cloud into a pair interaction potential, which is what the untilted single-particle pipeline here never quite reaches.
+        </p>
+        <h2 id="">Conclusion</h2>
+        <p>
+            To wrap things up, 'Is it possible to see proteins bind?': Yes, but not in the way that we had attempted to do so. I think the main issue with a majority of the analysis simply came from the fact that we do not have enough data about these proteins in this particular sample to determine whether or not proteins are actually interacting. 
+        </p>
+        <p>
+            Given this, I do still think that as an undergraduate, the final statistical analysis did at least determine the fact that this method is too undertain to say whether or not two partiuclar proteins are interacting with one another. Now glossing over this work with the time spent learning physics under my belt, I can confidently say that this work was not in vain, and I am glad to be finally able to articulate this work in my own words.
+        </p>
+        <p>    
+            Interesting enough, a report had actually been written for this work, though at this point reading back through, I feel as though back then I relied too heavily on AI to do a lot of the legwork, and just read as sloppy, and simply did not provide enough info about the scope of the work, and made it seem far more complicated that it actually was. If you want to get a good laugh at the report I will link it for you to read <a href="../work/Neighbor_Counting.pdf" target="_blank">here</a>, as I think it stands as a good marker for growth, and a warning to those may who rely to much on AI.
+        </p>
+    </div>
+
+    <div id='bibliography'>
+        <div class='wrap'>
+            <ol class='bibliography'>
+                <li id='ref-1'>Anfinsen, C. B. (1973). <a href='https://doi.org/10.1126/science.181.4096.223' target='_blank'>Principles that Govern the Folding of Protein Chains</a>. <i>Science</i>, 181(4096), 223–230. https://doi.org/10.1126/science.181.4096.223</li>
+                <li id='ref-2'>Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool, K., Bates, R., Žídek, A., Potapenko, A., Bridgland, A., Meyer, C., Kohl, S. A. A., Ballard, A. J., Cowie, A., Romera-Paredes, B., Nikolov, S., Jain, R., Adler, J., … Hassabis, D. (2021). <a href='https://doi.org/10.1038/s41586-021-03819-2' target='_blank'>Highly accurate protein structure prediction with AlphaFold</a>. <i>Nature</i>, 596(7873), 583–589. https://doi.org/10.1038/s41586-021-03819-2</li>
+                <li id='ref-3'>Baek, M., DiMaio, F., Anishchenko, I., Dauparas, J., Ovchinnikov, S., Lee, G. R., Wang, J., Cong, Q., Kinch, L. N., Schaeffer, R. D., Millán, C., Park, H., Adams, C., Glassman, C. R., DeGiovanni, A., Pereira, J. H., Rodrigues, A. V., van Dijk, A. A., Ebrecht, A. C., … Baker, D. (2021). <a href='https://doi.org/10.1126/science.abj8754' target='_blank'>Accurate prediction of protein structures and interactions using a three-track neural network</a>. <i>Science</i>, 373(6557), 871–876. https://doi.org/10.1126/science.abj8754</li>
+                <li id='ref-4'>Chaudhary, P., Sharma, R., Sahu, M., Vishwanatha, J. K., Awasthi, S., &amp; Awasthi, Y. C. (2013). <a href='https://doi.org/10.1074/jbc.M113.467662' target='_blank'>4-Hydroxynonenal Induces G<sub>2</sub>/M Phase Cell Cycle Arrest by Activation of the Ataxia Telangiectasia Mutated and Rad3-related Protein (ATR)/Checkpoint Kinase 1 (Chk1) Signaling Pathway</a>. <i>Journal of Biological Chemistry</i>, 288(28), 20532–20546. https://doi.org/10.1074/jbc.M113.467662</li>
+                <li id='ref-5'>McDonnell, T., Wincup, C., Buchholz, I., Pericleous, C., Giles, I., Ripoll, V., Cohen, H., Delcea, M., &amp; Rahman, A. (2020). <a href='https://doi.org/10.1016/j.blre.2019.100610' target='_blank'>The role of beta-2-glycoprotein I in health and disease associating structure with function: More than just APS</a>. <i>Blood Reviews</i>, 39, 100610. https://doi.org/10.1016/j.blre.2019.100610</li>
+                <li id='ref-6'>Jost Lopez, A., Quoika, P. K., Linke, M., Hummer, G., &amp; K&ouml;finger, J. (2020). <a href='https://doi.org/10.1021/acs.jpcb.9b11802' target='_blank'>Quantifying Protein–Protein Interactions in Molecular Simulations</a>. <i>Journal of Physical Chemistry B</i>, 124(23), 4673–4685. https://doi.org/10.1021/acs.jpcb.9b11802</li>
+                <li id='ref-7'>Poliukhina, E., Ong, Q., Demurtas, D., Uchikawa, E., Shafie, N., &amp; Stellacci, F. (2026). <a href='https://doi.org/10.1021/acsnano.5c19213' target='_blank'>Direct Measurement of Protein Pair Interaction Potential</a>. <i>ACS Nano</i>, 20(10), 8487–8497. https://doi.org/10.1021/acsnano.5c19213</li>
+            </ol>
+        </div>
+    </div>
+</div>
+<script src='../js/blog-sidebar.js'></script>
+<script src='../js/copy-email.js'></script>
+<script src='../js/pausable-gif.js'></script>
+</body>
+</html>

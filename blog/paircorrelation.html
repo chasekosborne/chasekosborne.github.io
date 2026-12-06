@@ -86,6 +86,7 @@
     onload="renderMathInElement(document.body);"></script>
 </head>
 <body>
+<script>if (/[?&]drafts(=|&|$)/.test(location.search)) document.documentElement.classList.add('show-drafts');</script>
 <div class='cl-page post-topbar'>
     <div class='cl-header'>
         <a class='cl-logo' href='../index.html'>Chase K. Osborne</a>
@@ -95,7 +96,7 @@
             <li>Pair Correlation</li>
         </ul>
         <div class='cl-header-right'>
-            <a href='../research.html'>research</a> &middot; <a href='mailto:cosbor22@kent.edu'>email</a>
+            <a href='../research.html'>research</a> &middot; <a href='mailto:cosbor22@kent.edu' data-email='cosbor22@kent.edu' title='Click to copy'>email</a>
         </div>
     </div>
 </div>
@@ -166,6 +167,58 @@
         <p>
             If we then assume
         </p>
+
+        <div class='draft-note'>
+        <p class='draft-label'>Draft suggestion &middot; written by an AI assistant, not by Chase &middot; rewrite in your own words or delete</p>
+        <h2 id='draft-why-useful'>Why is \(g(r)\) useful?</h2>
+        <p>
+            On its own, \(g(r)\) is just a histogram of distances, but it is one of the most information-dense quantities you can measure for a
+            many-particle system. A few reasons it shows up everywhere:
+        </p>
+        <p>
+            <b>It tells you what phase you are looking at.</b> For an ideal gas \(g(r)=1\) everywhere. For a liquid, \(g(r)\) is zero inside the particle
+            diameter (particles can't overlap), has a tall first peak at the nearest-neighbour distance, then a few decaying oscillations before settling to 1:
+            short-range order without long-range order. For a crystal the peaks stay sharp and never die out, sitting at the lattice's neighbour distances.
+            Integrating the first peak gives the <i>coordination number</i>, the average number of nearest neighbours:
+        </p>
+        \[
+        n_{1} = 4\pi\rho\int_{0}^{r_{\min}} r^{2}\, g(r)\,dr
+        \]
+        <p>
+            where \(r_{\min}\) is the first minimum after the first peak.
+        </p>
+        <p>
+            <b>It connects directly to experiment.</b> X-ray and neutron scattering don't measure \(g(r)\) directly; they measure the static structure factor
+            \(S(k)\), which (up to a forward-scattering term) is its Fourier transform:
+        </p>
+        \[
+        S(k) = 1 + 4\pi\rho\int_{0}^{\infty} r^{2}\left[g(r)-1\right]\frac{\sin kr}{kr}\,dr
+        \]
+        <p>
+            So a simulation that predicts \(g(r)\) can be checked against a diffraction measurement, and vice versa.
+        </p>
+        <p>
+            <b>It gives you thermodynamics.</b> If the particles interact through a pair potential \(u(r)\), the energy and pressure can be written
+            entirely in terms of \(g(r)\):
+        </p>
+        \[
+        \frac{E}{N} = \frac{3}{2}k_{B}T + 2\pi\rho\int_{0}^{\infty} r^{2}\,u(r)\,g(r)\,dr
+        \]
+        \[
+        \frac{\beta P}{\rho} = 1 - \frac{2\pi\beta\rho}{3}\int_{0}^{\infty} r^{3}\,u'(r)\,g(r)\,dr
+        \]
+        <p>
+            It also defines the <i>potential of mean force</i>, \(w(r) = -k_{B}T\ln g(r)\): the effective interaction between two particles once all of the
+            others have been averaged over.
+        </p>
+        <p>
+            <b>It works on any set of points, not just atoms.</b> In spatial statistics the same quantity is used to decide whether points are clustered
+            (\(g(r) &gt; 1\) at short range), randomly placed (\(g(r) \approx 1\)), or repel each other (\(g(r) &lt; 1\)). In 2D it is tied to Ripley's
+            \(K\)-function, \(K(r) = 2\pi\int_{0}^{r} s\,g(s)\,ds\); cosmologists call \(\xi(r) = g(r) - 1\) the two-point correlation function of galaxies;
+            ecologists use it on tree positions; biologists use it on fluorescence microscopy data.
+            <i>This could be a natural place to connect to your own protein point pattern work.</i>
+        </p>
+        </div>
 
         <h2 id="technical-difficulties">Derivation</h2>
         <p>
@@ -267,6 +320,41 @@
             Once we fix the first n particles, their positions become definite and the factorial is no longer needed for them since they are fixed in place.
         </p>
 
+        <div class='draft-note'>
+        <p class='draft-label'>Draft suggestion &middot; written by an AI assistant, not by Chase &middot; rewrite in your own words or delete</p>
+        <h3 id='draft-defining-g'>Finishing the definition of \(g(r)\)</h3>
+        <p>
+            With equation (5) in hand, the pair correlation function is the two-particle density divided by what it would be if the particles were uncorrelated:
+        </p>
+        \[
+        g^{(2)}(\mathbf{r}_{1},\mathbf{r}_{2}) = \frac{\rho^{(2)}(\mathbf{r}_{1},\mathbf{r}_{2})}{\rho^{2}}
+        \]
+        <p>
+            For a fluid that is homogeneous (the same everywhere) and isotropic (the same in every direction), this can only depend on the separation
+            \(r = |\mathbf{r}_{1}-\mathbf{r}_{2}|\), which is where \(g(r)\) comes from.
+        </p>
+        <p>
+            <b>Sanity check (ideal gas).</b> With no interactions \(\mathbb{P}^{[2]} = 1/V^{2}\), so equation (5) gives \(\rho^{(2)} = N(N-1)/V^{2}\) and
+        </p>
+        \[
+        g(r) = \frac{N(N-1)}{N^{2}} = 1 - \frac{1}{N} \approx 1
+        \]
+        <p>
+            which recovers the baseline from the introduction (the \(1/N\) is a finite-size correction that vanishes for large systems).
+        </p>
+        <p>
+            <b>Physical interpretation.</b> \(\rho\,g(r)\,4\pi r^{2}\,dr\) is the average number of particles in a thin shell of radius \(r\) and thickness
+            \(dr\) around a given particle. Integrated over the whole volume it has to count every other particle:
+        </p>
+        \[
+        \rho\int_{V} g(r)\,d\mathbf{r} = N - 1
+        \]
+        <p>
+            <b>Dilute limit.</b> At low density a pair rarely has a third particle nearby, so \(g(r)\approx e^{-\beta u(r)}\): just the Boltzmann factor of the
+            pair potential.
+        </p>
+        </div>
+
         <h2 id="technical-difficulties">Technical Notes</h2>
         <p>
             This function obfuscates a lot of the statistical mechanics embedded in it. Meaning if you'd wanted to calculate \(g(r)\) yourself.
@@ -304,6 +392,198 @@
             One final thing to note about running simulations for a given pair correlation function. Any boundry method that isn't periodic will introduce artifacts
             to some degree. It may increase in the amount of randomness at high radii, as well as introduce a positive/negative bias in the pair correlation function.
         </p>
+
+        <div class='draft-note'>
+        <p class='draft-label'>Draft suggestion &middot; written by an AI assistant, not by Chase &middot; rewrite in your own words or delete</p>
+        <h3 id='draft-computing'>Computing \(g(r)\) from data</h3>
+        <p>
+            In practice you never evaluate the integrals above; you count pairs. Split distances into bins \([r_{k}, r_{k}+\Delta r)\), count the number of
+            distinct pairs \(H_{k}\) whose separation lands in each bin, and divide by the count you would expect from uniformly scattered points at the same density:
+        </p>
+        \[
+        g(r_{k}) \approx \frac{2H_{k}}{N\rho\,\Delta V_{k}}, \qquad \Delta V_{k} = \frac{4\pi}{3}\left[(r_{k}+\Delta r)^{3} - r_{k}^{3}\right]
+        \]
+        <p>
+            The factor of 2 is there because each unordered pair is counted once but sits in the neighbourhood of both of its particles. In 2D, replace
+            \(\Delta V_{k}\) with the annulus area \(\pi[(r_{k}+\Delta r)^{2} - r_{k}^{2}]\) and use \(\rho = N/A\).
+        </p>
+        <p>
+            A minimal implementation for points in a periodic cubic box (NumPy only):
+        </p>
+<pre><code>import numpy as np
+
+def pair_correlation(positions, box_length, r_max, n_bins=100):
+    """g(r) for points in a periodic cubic box. Keep r_max &lt;= box_length / 2."""
+    N = len(positions)
+    rho = N / box_length**3
+    edges = np.linspace(0.0, r_max, n_bins + 1)
+    counts = np.zeros(n_bins)
+
+    for i in range(N - 1):
+        d = positions[i + 1:] - positions[i]          # vectors to every later point
+        d -= box_length * np.round(d / box_length)     # minimum-image convention
+        r = np.sqrt((d ** 2).sum(axis=1))
+        counts += np.histogram(r, bins=edges)[0]       # H_k: distinct pairs per bin
+
+    shell_volumes = 4.0 / 3.0 * np.pi * (edges[1:] ** 3 - edges[:-1] ** 3)
+    expected = N * rho * shell_volumes / 2             # pairs per bin for uniform points
+    r = 0.5 * (edges[1:] + edges[:-1])
+    return r, counts / expected</code></pre>
+        <p>
+            Two quick tests worth running: uniformly random points should give \(g(r)\approx 1\) everywhere, and a slightly jittered crystal should give
+            sharp peaks at the lattice's neighbour distances:
+        </p>
+<pre><code>rng = np.random.default_rng(0)
+
+# Ideal gas: 1000 uniformly random points in a 10 x 10 x 10 box
+L, N = 10.0, 1000
+gas = rng.uniform(0, L, size=(N, 3))
+r, g = pair_correlation(gas, L, r_max=L / 2)            # fluctuates around 1
+
+# Simple cubic crystal (spacing a = 1) with a little thermal jitter
+a, n = 1.0, 10
+grid = np.arange(n) * a
+lattice = np.array(np.meshgrid(grid, grid, grid)).reshape(3, -1).T
+crystal = (lattice + rng.normal(scale=0.05, size=lattice.shape)) % (n * a)
+r_c, g_c = pair_correlation(crystal, n * a, r_max=2.5)  # peaks at a, a*sqrt(2), a*sqrt(3), 2a, ...
+
+import matplotlib.pyplot as plt
+plt.plot(r, g, label="ideal gas")
+plt.plot(r_c, g_c, label="crystal")
+plt.axhline(1, color="gray", ls="--")
+plt.xlabel("r"); plt.ylabel("g(r)"); plt.legend(); plt.show()</code></pre>
+        <p>
+            The double loop is \(O(N^{2})\). For tens of thousands of points a k-d tree does the same pair counting much faster, and SciPy's handles
+            periodic boxes directly:
+        </p>
+<pre><code>from scipy.spatial import cKDTree
+
+def pair_correlation_kdtree(positions, box_length, r_max, n_bins=100):
+    """Same result as pair_correlation, using a periodic k-d tree."""
+    N = len(positions)
+    rho = N / box_length**3
+    edges = np.linspace(0.0, r_max, n_bins + 1)
+    tree = cKDTree(positions, boxsize=box_length)      # positions must lie in [0, L)
+    cumulative = tree.count_neighbors(tree, edges)    # ordered pairs (incl. self) within each edge
+    shell_volumes = 4.0 / 3.0 * np.pi * (edges[1:] ** 3 - edges[:-1] ** 3)
+    r = 0.5 * (edges[1:] + edges[:-1])
+    return r, np.diff(cumulative) / (N * rho * shell_volumes)</code></pre>
+        <p>
+            <b>Without periodic boundaries.</b> Real data (a microscope image, a field survey) has walls. Shells around particles near the edge stick
+            outside the sample and get undercounted, which is the bias described above. The simplest fix is a <i>guard zone</i>: only use reference particles
+            that sit at least \(r_{\max}\) from every wall, so every shell lies fully inside the sample. It throws data away (and is noisy with only a few
+            dozen reference points), but it is unbiased:
+        </p>
+<pre><code>def pair_correlation_guarded(positions, box_length, r_max, n_bins=100):
+    """g(r) in a non-periodic box, using only reference points at least r_max from every wall."""
+    N = len(positions)
+    rho = N / box_length**3
+    edges = np.linspace(0.0, r_max, n_bins + 1)
+    inside = np.all((positions &gt;= r_max) &amp; (positions &lt;= box_length - r_max), axis=1)
+    refs = positions[inside]
+    counts = np.zeros(n_bins)
+
+    for p in refs:
+        r = np.linalg.norm(positions - p, axis=1)
+        counts += np.histogram(r[r &gt; 0], bins=edges)[0]   # skip the reference point itself
+
+    shell_volumes = 4.0 / 3.0 * np.pi * (edges[1:] ** 3 - edges[:-1] ** 3)
+    r = 0.5 * (edges[1:] + edges[:-1])
+    return r, counts / (len(refs) * rho * shell_volumes)</code></pre>
+        <p>
+            Fancier edge corrections (e.g. Ripley's isotropic correction) instead weight each pair by the fraction of its shell that lies inside the sample,
+            so no reference points are discarded.
+        </p>
+        <p>
+            <b>Averaging.</b> The ensemble average described above is just the mean over independent snapshots, and the spread gives you error bars:
+        </p>
+<pre><code>g_all = np.array([pair_correlation(s, L, r_max)[1] for s in snapshots])
+g_mean = g_all.mean(axis=0)
+g_err = g_all.std(axis=0) / np.sqrt(len(g_all))</code></pre>
+        </div>
+
+        <div class='draft-note'>
+        <p class='draft-label'>Draft suggestion &middot; written by an AI assistant, not by Chase &middot; rewrite in your own words or delete</p>
+        <h2 id='draft-research'>Application: looking for protein interactions in cryo-EM data</h2>
+        <p>
+            <i>Outline based on the <a href="../work/Neighbor_Counting.pdf" target="_blank">neighbour counting report</a>; the framing and conclusions are yours to state.</i>
+        </p>
+        <p>
+            <b>The question.</b> Cryo-EM gives the positions of many proteins of several types in the same sample. If two types interact (bind, or attract
+            nonspecifically), type \(j\) proteins should turn up near type \(i\) proteins more often than chance would predict. Treating each protein as a point at
+            its centroid turns this into exactly the kind of question \(g(r)\) answers, just with two species instead of one.
+        </p>
+        <p>
+            <b>The cross-type pair correlation function.</b> For a reference type \(i\) and target type \(j\), \(\rho_{j}\,g_{ij}(r)\) is the density of type
+            \(j\) proteins at distance \(r\) from a typical type \(i\) protein. \(g_{ij}(r) &gt; 1\) at short range means co-localisation, \(g_{ij}(r) &lt; 1\)
+            means exclusion, and complete spatial randomness (CSR) is \(g_{ij}(r) = 1\).
+        </p>
+        <p>
+            <b>How this relates to neighbour counts.</b> The report counts how many reference proteins fall within a ball of radius \(r\) around each target,
+            \(C_{y}(r)\). Its average is the cumulative version of \(g_{ij}(r)\):
+        </p>
+        \[
+        \mathbb{E}\left[C(r)\right] = \rho_{i}\int_{0}^{r} g_{ij}(s)\,4\pi s^{2}\,ds
+        \]
+        <p>
+            Under CSR \(g_{ij}=1\), so this reduces to \(\rho_{i}\cdot\frac{4\pi}{3}r^{3}\), the mean of the Poisson null used in the report. Going the other way,
+            mean counts measured on a grid of radii can be turned into a shell-by-shell \(g_{ij}(r)\):
+        </p>
+<pre><code># radii[k]: increasing search radii
+# mean_counts[k]: average number of type-i proteins within radii[k] of a type-j protein
+shell_counts = np.diff(mean_counts, prepend=0.0)
+shell_volumes = 4.0 / 3.0 * np.pi * np.diff(radii ** 3, prepend=0.0)
+g_ij = shell_counts / (rho_i * shell_volumes)</code></pre>
+        <p>
+            Ball counts are cumulative, so a short-range excess also inflates every larger radius. \(g_{ij}(r)\) is noisier but says <i>at which distance</i>
+            anything is happening, which is useful when the expected interaction range is only a protein diameter or two.
+        </p>
+        <p>
+            <b>What happened.</b> Compared against a Monte Carlo CSR null, every protein pair and radius tested fell inside the 95% envelope, so there was no
+            significant evidence of clustering. Before edge correction, masking, and multiple-testing control, apparent deviations from CSR did show up and then
+            disappeared once those corrections were applied. That is a concrete example of the boundary artifacts described in the Technical Notes. The report
+            also found that working from 2D projections inflated clustering statistics by compressing distances, which is another way to get a false positive.
+        </p>
+        <p>
+            <b>Why a null result still says something.</b> It sets an upper limit: any interaction at these length scales is either absent or too weak or rare
+            for this data and method to detect. It also ties back to the thermodynamics above. In the dilute limit \(g(r)\approx e^{-\beta w(r)}\), and the second
+            osmotic virial coefficient, a standard measure of protein&ndash;protein attraction, is
+        </p>
+        \[
+        B_{2} = -2\pi\int_{0}^{\infty}\left[e^{-\beta w(r)} - 1\right] r^{2}\,dr \;\approx\; -2\pi\int_{0}^{\infty}\left[g(r) - 1\right] r^{2}\,dr
+        \]
+        <p>
+            so a \(g_{ij}(r)\) that stays at 1 is what a negligible \(B_{2}\) would look like in position data.
+        </p>
+        </div>
+
+        <div class='draft-note'>
+        <p class='draft-label'>Draft suggestion &middot; written by an AI assistant, not by Chase &middot; rewrite in your own words or delete</p>
+        <h2 id='draft-next-steps'>Where this post could go next</h2>
+        <ul>
+            <li>Finish the derivation: connect equation (5) to \(g(r)\) (sketched in the draft above) and close the open sentence in the introduction ("If we then assume").</li>
+            <li>Add a figure for a structured system, e.g. a Lennard-Jones liquid from a short molecular dynamics run, next to the ideal gas, so readers can see the peaks and the excluded-volume hole at small \(r\).</li>
+            <li>Show the route to experiment: compute \(S(k)\) from your \(g(r)\) with the transform above.</li>
+            <li>Compare 2D and 3D, and introduce Ripley's \(K\) and \(L\) functions for readers coming from spatial statistics.</li>
+            <li>Demonstrate the boundary artifacts you describe: the same point set analysed with periodic boundaries, no correction, and a guard zone.</li>
+            <li>Build out the cryo-EM application above, e.g. with Figures 1 and 2 from the report side by side to show the effect of edge correction.</li>
+        </ul>
+        <h3 id='draft-references'>Possible references</h3>
+        <ul>
+            <li>J.-P. Hansen and I. R. McDonald, <i>Theory of Simple Liquids</i> (Academic Press).</li>
+            <li>D. Chandler, <i>Introduction to Modern Statistical Mechanics</i> (Oxford University Press, 1987), ch. 7.</li>
+            <li>M. P. Allen and D. J. Tildesley, <i>Computer Simulation of Liquids</i> (Oxford University Press).</li>
+            <li>B. D. Ripley, "Modelling Spatial Patterns," <i>Journal of the Royal Statistical Society: Series B</i> 39 (1977).</li>
+        </ul>
+        <h3 id='draft-checks'>Things you may want to double-check in the existing text</h3>
+        <p>Not edited, just flagged:</p>
+        <ul>
+            <li>\(\beta = 1/kT\) is usually called the <i>inverse temperature</i> (or thermodynamic beta); \(k\) itself is the Boltzmann constant.</li>
+            <li>Integrating out particles \(n+1,\dots,N\) in equation (4) is exact (it gives a marginal distribution), so "fixed particle approximation" may not be the term you want. The factorised second line of (4) also only holds if \(U_{N}\) splits into a part depending on \(\mathbf{r}_{1},\dots,\mathbf{r}_{n}\) plus a part depending on the rest, i.e. no interactions between the two groups.</li>
+            <li>The byline says 17 February 2024, but the blog list says Feb 17, 2025.</li>
+            <li>All three section headings share <code>id="technical-difficulties"</code>, so links to them (including the Contents sidebar) all jump to the Introduction.</li>
+        </ul>
+        </div>
     </div>
 
 
@@ -325,6 +605,12 @@
       });
     });
 </script> 
+<script>
+    if (!document.documentElement.classList.contains('show-drafts')) {
+        document.querySelectorAll('.draft-note').forEach(function (el) { el.remove(); });
+    }
+</script>
 <script src='../js/blog-sidebar.js'></script>
+<script src='../js/copy-email.js'></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Hard disks in a box with accessible region for centers</title>
+  <desc id="d1">A rectangular box of size Lx by Ly containing two non-overlapping circles of radius r. Centers are confined to an inner accessible rectangle of size a by b.</desc>
+  <rect width="720" height="460" fill="#ffffff"/>
+
+  <!-- outer box -->
+  <rect x="70" y="50" width="420" height="300" fill="#f3f4f6" stroke="#111827" stroke-width="2.2"/>
+  <!-- accessible region -->
+  <rect x="110" y="90" width="340" height="220" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+  <!-- margin braces / r labels -->
+  <line x1="70" y1="50" x2="110" y2="50" stroke="#6b7280" stroke-width="1.4"/>
+  <line x1="70" y1="40" x2="70" y2="50" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="110" y1="40" x2="110" y2="50" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="90" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4b5563">r</text>
+
+  <line x1="70" y1="50" x2="70" y2="90" stroke="#6b7280" stroke-width="1.4"/>
+  <line x1="60" y1="50" x2="70" y2="50" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="60" y1="90" x2="70" y2="90" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="48" y="74" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4b5563">r</text>
+
+  <!-- circles -->
+  <circle cx="200" cy="170" r="40" fill="#c4a484" fill-opacity="0.55" stroke="#7a5a3a" stroke-width="2"/>
+  <circle cx="200" cy="170" r="2.8" fill="#7a5a3a"/>
+  <text x="200" y="158" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3f2a1a">x₁</text>
+
+  <circle cx="355" cy="250" r="40" fill="#c4a484" fill-opacity="0.55" stroke="#7a5a3a" stroke-width="2"/>
+  <circle cx="355" cy="250" r="2.8" fill="#7a5a3a"/>
+  <text x="355" y="238" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3f2a1a">x₂</text>
+
+  <!-- distance between centers -->
+  <line x1="200" y1="170" x2="355" y2="250" stroke="#111827" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="290" y="198" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111827">|x₁−x₂| ≥ 2r</text>
+
+  <!-- exclusion disk around x1 (ghost) -->
+  <circle cx="200" cy="170" r="80" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.85"/>
+  <text x="200" y="268" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b91c1c">exclusion radius 2r</text>
+
+  <!-- dimension bars -->
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111827">
+    <!-- a = Lx-2r below the box; continuous bar with label underneath -->
+    <line x1="110" y1="310" x2="110" y2="368" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.7"/>
+    <line x1="450" y1="310" x2="450" y2="368" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.7"/>
+    <line x1="110" y1="368" x2="450" y2="368" stroke="#2563eb" stroke-width="1.7"/>
+    <line x1="110" y1="363" x2="110" y2="373" stroke="#2563eb" stroke-width="1.5"/>
+    <line x1="450" y1="363" x2="450" y2="373" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="205" y="378" width="150" height="22" fill="#ffffff"/>
+    <text x="280" y="394" text-anchor="middle" font-size="13" fill="#1d4ed8">a = Lₓ − 2r</text>
+
+    <!-- Lx further below -->
+    <line x1="70" y1="422" x2="490" y2="422" stroke="#111827" stroke-width="1.8"/>
+    <line x1="70" y1="417" x2="70" y2="427" stroke="#111827" stroke-width="1.5"/>
+    <line x1="490" y1="417" x2="490" y2="427" stroke="#111827" stroke-width="1.5"/>
+    <text x="280" y="446" text-anchor="middle" font-size="14">Lₓ</text>
+
+    <line x1="520" y1="50" x2="520" y2="350" stroke="#111827" stroke-width="1.8"/>
+    <line x1="515" y1="50" x2="525" y2="50" stroke="#111827" stroke-width="1.5"/>
+    <line x1="515" y1="350" x2="525" y2="350" stroke="#111827" stroke-width="1.5"/>
+    <text x="548" y="205" text-anchor="middle" font-size="14">Lᵧ</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(560,90)" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#374151">
+    <rect x="0" y="0" width="14" height="14" fill="#f3f4f6" stroke="#111827" stroke-width="1.2"/>
+    <text x="22" y="12">box</text>
+    <rect x="0" y="28" width="14" height="14" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="22" y="40">accessible region</text>
+    <circle cx="7" cy="62" r="7" fill="#c4a484" stroke="#7a5a3a" stroke-width="1.2"/>
+    <text x="22" y="66">circle of radius r</text>
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">Defocus U/V as a proxy for particle height</title>
+  <desc id="desc">Panel A: side view of the cryo-EM column showing that a particle's defocus is its distance from the objective focal plane, hence tracks height in the ice. Panel B: astigmatism splits that distance into orthogonal values whose average recovers the isotropic height proxy.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#374151"/></marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b91c1c"/></marker>
+    <marker id="arrowTeal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
+    <linearGradient id="iceFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f4fb"/><stop offset="100%" stop-color="#b7d7ea"/>
+    </linearGradient>
+    <linearGradient id="lensFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3f4f6"/><stop offset="50%" stop-color="#d1d5db"/><stop offset="100%" stop-color="#9ca3af"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="520" fill="#ffffff"/>
+  <rect x="24" y="24" width="520" height="470" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+  <rect x="560" y="24" width="516" height="470" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#1f2937">
+    <text x="44" y="58">A</text><text x="580" y="58">B</text>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#374151">
+    <text x="72" y="54">Height shifts the focal distance</text>
+    <text x="608" y="54">Astigmatism splits that distance into U and V</text>
+  </g>
+
+  <g font-family="Helvetica, Arial, sans-serif">
+    <line x1="284" y1="78" x2="284" y2="118" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+    <text x="298" y="98" font-size="12" fill="#4b5563">e&#x207B; beam</text>
+    <ellipse cx="284" cy="148" rx="118" ry="22" fill="url(#lensFill)" stroke="#4b5563" stroke-width="1.8"/>
+    <text x="284" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">objective lens</text>
+    <path d="M180,160 L250,248" stroke="#9ca3af" stroke-width="1.2" fill="none"/>
+    <path d="M388,160 L318,248" stroke="#9ca3af" stroke-width="1.2" fill="none"/>
+    <path d="M220,162 L262,248" stroke="#9ca3af" stroke-width="1.1" fill="none" opacity="0.7"/>
+    <path d="M348,162 L306,248" stroke="#9ca3af" stroke-width="1.1" fill="none" opacity="0.7"/>
+    <line x1="120" y1="252" x2="448" y2="252" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="456" y="256" font-size="12" fill="#b91c1c">focal plane</text>
+    <rect x="150" y="300" width="268" height="96" fill="url(#iceFill)" stroke="#3b82a8" stroke-width="1.6" rx="3"/>
+    <text x="284" y="414" text-anchor="middle" font-size="12" fill="#1e4a63">vitreous ice</text>
+    <line x1="150" y1="300" x2="418" y2="300" stroke="#0ea5e9" stroke-width="1.4"/>
+    <line x1="150" y1="396" x2="418" y2="396" stroke="#0ea5e9" stroke-width="1.4"/>
+    <circle cx="210" cy="318" r="11" fill="#c4a484" stroke="#7a5a3a" stroke-width="1.6"/>
+    <circle cx="210" cy="318" r="2.2" fill="#5b3d24"/>
+    <circle cx="284" cy="348" r="11" fill="#c4a484" stroke="#7a5a3a" stroke-width="1.6"/>
+    <circle cx="284" cy="348" r="2.2" fill="#5b3d24"/>
+    <circle cx="360" cy="378" r="11" fill="#c4a484" stroke="#7a5a3a" stroke-width="1.6"/>
+    <circle cx="360" cy="378" r="2.2" fill="#5b3d24"/>
+
+    <line x1="210" y1="252" x2="210" y2="307" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
+    <text x="156" y="284" font-size="13" fill="#1d4ed8">&#x394;f</text>
+    <text x="169" y="289" font-size="8" fill="#1d4ed8">1</text>
+
+    <line x1="284" y1="252" x2="284" y2="337" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arrowTeal)"/>
+    <text x="298" y="266" font-size="13" fill="#0f766e">&#x394;f</text>
+    <text x="311" y="271" font-size="8" fill="#0f766e">2</text>
+
+    <line x1="360" y1="252" x2="360" y2="367" stroke="#b45309" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <text x="386" y="318" font-size="13" fill="#b45309">&#x394;f</text>
+    <text x="399" y="323" font-size="8" fill="#b45309">3</text>
+
+    <line x1="448" y1="396" x2="448" y2="300" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="462" y="350" font-size="13" fill="#111827">z</text>
+    <text x="284" y="448" text-anchor="middle" font-size="12.5" fill="#374151">Defocus &#x394;f = distance from particle to the focal plane.</text>
+    <text x="284" y="466" text-anchor="middle" font-size="12.5" fill="#374151">Particles higher/lower in the ice therefore report different &#x394;f, a z proxy.</text>
+  </g>
+
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="690" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">U meridian</text>
+    <ellipse cx="690" cy="130" rx="70" ry="14" fill="url(#lensFill)" stroke="#4b5563" stroke-width="1.5"/>
+    <path d="M640,140 L675,210" stroke="#93c5fd" stroke-width="1.3" fill="none"/>
+    <path d="M740,140 L705,210" stroke="#93c5fd" stroke-width="1.3" fill="none"/>
+    <line x1="650" y1="214" x2="730" y2="214" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="742" y="218" font-size="11" fill="#1d4ed8">focus U</text>
+    <line x1="640" y1="268" x2="740" y2="268" stroke="#7a5a3a" stroke-width="1.8"/>
+    <circle cx="690" cy="268" r="8" fill="#c4a484" stroke="#7a5a3a" stroke-width="1.4"/>
+    <line x1="690" y1="214" x2="690" y2="260" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+    <text x="702" y="242" font-size="13" fill="#1d4ed8">&#x394;f</text>
+    <text x="715" y="247" font-size="8" fill="#1d4ed8">U</text>
+
+    <text x="920" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#b91c1c">V meridian</text>
+    <ellipse cx="920" cy="130" rx="70" ry="14" fill="url(#lensFill)" stroke="#4b5563" stroke-width="1.5"/>
+    <path d="M870,140 L900,236" stroke="#fca5a5" stroke-width="1.3" fill="none"/>
+    <path d="M970,140 L940,236" stroke="#fca5a5" stroke-width="1.3" fill="none"/>
+    <line x1="880" y1="240" x2="960" y2="240" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="972" y="244" font-size="11" fill="#b91c1c">focus V</text>
+    <line x1="870" y1="268" x2="970" y2="268" stroke="#7a5a3a" stroke-width="1.8"/>
+    <circle cx="920" cy="268" r="8" fill="#c4a484" stroke="#7a5a3a" stroke-width="1.4"/>
+    <line x1="920" y1="240" x2="920" y2="260" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)"/>
+    <text x="932" y="250" font-size="13" fill="#b91c1c">&#x394;f</text>
+    <text x="945" y="255" font-size="8" fill="#b91c1c">V</text>
+
+    <g transform="translate(805,320)">
+      <ellipse cx="0" cy="0" rx="78" ry="48" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+      <ellipse cx="0" cy="0" rx="58" ry="36" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+      <ellipse cx="0" cy="0" rx="38" ry="24" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+      <ellipse cx="0" cy="0" rx="20" ry="12" fill="none" stroke="#9ca3af" stroke-width="1.1"/>
+      <line x1="-88" y1="0" x2="88" y2="0" stroke="#1d4ed8" stroke-width="1.6"/>
+      <line x1="0" y1="-58" x2="0" y2="58" stroke="#b91c1c" stroke-width="1.6"/>
+      <text x="96" y="4" font-size="12" fill="#1d4ed8">U</text>
+      <text x="6" y="-62" font-size="12" fill="#b91c1c">V</text>
+      <text x="0" y="78" text-anchor="middle" font-size="11" fill="#4b5563">astigmatic CTF (elliptical rings)</text>
+    </g>
+
+    <rect x="600" y="412" width="436" height="58" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+    <text x="764" y="438" font-size="15" fill="#111827">z &#x2248; (&#x394;f</text>
+    <text x="808" y="443" font-size="10" fill="#111827">U</text>
+    <text x="815" y="438" font-size="15" fill="#111827"> + &#x394;f</text>
+    <text x="841" y="443" font-size="10" fill="#111827">V</text>
+    <text x="848" y="438" font-size="15" fill="#111827">) / 2</text>
+    <text x="622" y="458" font-size="12" fill="#4b5563">average cancels directional astigmatism; difference |&#x394;f</text>
+    <text x="912" y="462" font-size="8" fill="#4b5563">U</text>
+    <text x="918" y="458" font-size="12" fill="#4b5563"> - &#x394;f</text>
+    <text x="937" y="462" font-size="8" fill="#4b5563">V</text>
+    <text x="943" y="458" font-size="12" fill="#4b5563">| is not height</text>
+  </g>
+</svg>

@@ -60,21 +60,16 @@
 	<div id='landing'>
 		<h1 class='wp-title'>Chase K. Osborne</h1>
 		<div id='landing-body'>
-		<div id='about' class='wp-box'>
-			<img src='image/profile.jpg' alt='Chase K. Osborne' width='560' height='710' onerror='this.hidden = true'>
-			<p class='about-caption'>Me at RHIC, Brookhaven National Lab</p>
-			<p class='about-header'>About</p>
-			<p class='about-text'>
-				I am a student at Kent State University focused on nuclear theory. My research
-				interests lie in the behavior and structure of quarks and gluons.
-			</p>
+		<div id='landing-art-wrap'>
+			<pre id='landing-art' aria-hidden='true'></pre>
+			<p id='landing-art-credit'>art by Joris Bellenger &middot; animated by me</p>
 		</div>
 		<ul id='links'>
 			<li><a href='research.html'>Research</a></li>
 			<li><a href='blog.html'>Blog</a></li>
-			<li class='dropdown'>
-				<a href='#' class='dropdown-toggle' aria-expanded='false'>Links</a><span class='arrow'></span>
-				<ul class='dropdown-content'>
+			<li class='link-tree'>
+				<span class='link-tree-label'>Links</span>
+				<ul class='link-tree-list'>
 					<li><a href='https://github.com/chasekosborne' target='_blank'>Github</a></li>
 					<li><a href='https://www.linkedin.com/in/chasekosborne/' target='_blank'>LinkedIn</a></li>
 					<li><a href='https://www.youtube.com/@chasekosborne' target='_blank'>YouTube</a></li>
@@ -82,66 +77,13 @@
 			</li>
 			<li id='contact'>
 				<a href='mailto:cosbor22@kent.edu' id='copy-email' data-email='cosbor22@kent.edu' title='Click to copy'>cosbor22@kent.edu</a>
-				<span id='copy-status' role='status' aria-live='polite'></span>
+				<span class='copy-status' role='status' aria-live='polite'></span>
 			</li>
 		</ul>
 		</div>
 	</div>
 
-	<script>
-		document.addEventListener('DOMContentLoaded', function() {
-			const dropdown = document.querySelector('.dropdown');
-			const toggle = dropdown.querySelector('.dropdown-toggle');
-
-			toggle.addEventListener('click', function(e) {
-				e.preventDefault();
-				const open = dropdown.classList.toggle('open');
-				toggle.setAttribute('aria-expanded', open);
-			});
-
-			const copyLink = document.getElementById('copy-email');
-			const status = document.getElementById('copy-status');
-			let statusTimer;
-
-			function legacyCopy(text) {
-				const area = document.createElement('textarea');
-				area.value = text;
-				area.setAttribute('readonly', '');
-				area.style.position = 'fixed';
-				area.style.opacity = '0';
-				document.body.appendChild(area);
-				area.select();
-				const ok = document.execCommand('copy');
-				document.body.removeChild(area);
-				return ok;
-			}
-
-			function showStatus(message) {
-				status.textContent = message;
-				status.classList.add('visible');
-				clearTimeout(statusTimer);
-				statusTimer = setTimeout(function() {
-					status.classList.remove('visible');
-				}, 2500);
-			}
-
-			copyLink.addEventListener('click', async function(e) {
-				e.preventDefault();
-				const email = copyLink.dataset.email;
-				let copied = false;
-				try {
-					await navigator.clipboard.writeText(email);
-					copied = true;
-				} catch (err) {
-					copied = legacyCopy(email);
-				}
-				if (copied) {
-					showStatus('\u2713 copied to clipboard');
-				} else {
-					window.location.href = copyLink.href;
-				}
-			});
-		});
-	</script>
+	<script src='js/copy-email.js'></script>
+	<script src='js/landing-art.js'></script>
 </body>
 </html>

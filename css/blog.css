@@ -275,6 +275,108 @@ body > .content > .wp-tabs li.selected a {
 }
 .article .figure .caption-label { font-weight: bold; }
 
+/* Multi-panel figure grids (e.g. cryo-EM map views) */
+.article .figure-panel-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 6px;
+	background: #111;
+}
+.article .figure-panel-label {
+	color: #ddd;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 0.04em;
+	margin: 0 0 4px 2px;
+}
+.article .figure-panel-row {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+}
+.article .figure-panel-item {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+.article .figure-panel-item img {
+	width: 100%;
+	height: auto;
+	display: block;
+	border: 0;
+	background: #000;
+	image-rendering: pixelated;
+}
+.article .figure-panel-item figcaption {
+	margin: 2px 0 0;
+	padding: 0;
+	color: #bbb;
+	font-size: 11px;
+	line-height: 1.3;
+	text-align: center;
+}
+@media screen and (max-width: 700px) {
+	.article .figure-panel-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Click-to-pause looping figure videos (GIF-like presentation) */
+.article .pausable-gif {
+	position: relative;
+	cursor: pointer;
+	display: block;
+}
+.article .pausable-gif video {
+	max-width: 100%;
+	width: 100%;
+	height: auto;
+	display: block;
+	margin: 0 auto;
+	background: #fff;
+	border: 1px solid var(--rule);
+	vertical-align: middle;
+}
+.article .pausable-gif::after {
+	content: "Click to pause";
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	padding: 2px 7px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.55);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+.article .pausable-gif:hover::after,
+.article .pausable-gif:focus-visible::after { opacity: 1; }
+.article .pausable-gif.is-paused::after { content: "Click to play"; opacity: 1; }
+
+/* Suggested-text boxes: hidden unless the page is opened with ?drafts */
+.draft-note { display: none; }
+.show-drafts .draft-note {
+	display: block;
+	margin: 1.5em 0;
+	padding: 10px 16px 6px;
+	border: 2px dashed #b58900;
+	background: #fffbea;
+}
+.draft-note .draft-label {
+	margin: 0 0 6px;
+	font-family: monospace;
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+	color: #8a6d00;
+}
+.draft-note pre { background: #fff; }
+
 /* featured video at the top of a post */
 .article .video-figure { margin: 0 0 1.5em; }
 .article .video-embed {

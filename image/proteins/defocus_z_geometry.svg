@@ -48,16 +48,16 @@
     <circle cx="360" cy="378" r="2.2" fill="#5b3d24"/>
 
     <line x1="210" y1="252" x2="210" y2="307" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
-    <text x="156" y="284" font-size="13" fill="#1d4ed8">&#x394;f</text>
-    <text x="169" y="289" font-size="8" fill="#1d4ed8">1</text>
+    <text x="156" y="272" font-size="13" fill="#1d4ed8">&#x394;f</text>
+    <text x="169" y="277" font-size="8" fill="#1d4ed8">1</text>
 
     <line x1="284" y1="252" x2="284" y2="337" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arrowTeal)"/>
-    <text x="298" y="266" font-size="13" fill="#0f766e">&#x394;f</text>
-    <text x="311" y="271" font-size="8" fill="#0f766e">2</text>
+    <text x="298" y="272" font-size="13" fill="#0f766e">&#x394;f</text>
+    <text x="311" y="277" font-size="8" fill="#0f766e">2</text>
 
     <line x1="360" y1="252" x2="360" y2="367" stroke="#b45309" stroke-width="1.7" marker-end="url(#arrow)"/>
-    <text x="386" y="318" font-size="13" fill="#b45309">&#x394;f</text>
-    <text x="399" y="323" font-size="8" fill="#b45309">3</text>
+    <text x="386" y="272" font-size="13" fill="#b45309">&#x394;f</text>
+    <text x="399" y="277" font-size="8" fill="#b45309">3</text>
 
     <line x1="448" y1="396" x2="448" y2="300" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)"/>
     <text x="462" y="350" font-size="13" fill="#111827">z</text>
@@ -99,7 +99,7 @@
       <line x1="0" y1="-58" x2="0" y2="58" stroke="#b91c1c" stroke-width="1.6"/>
       <text x="96" y="4" font-size="12" fill="#1d4ed8">U</text>
       <text x="6" y="-62" font-size="12" fill="#b91c1c">V</text>
-      <text x="0" y="78" text-anchor="middle" font-size="11" fill="#4b5563">astigmatic CTF (elliptical rings)</text>
+      <text x="0" y="78" text-anchor="middle" font-size="10" fill="#4b5563">contrast transfer function (elliptical rings)</text>
     </g>
 
     <rect x="600" y="412" width="436" height="58" rx="8" fill="#ffffff" stroke="#d1d5db"/>

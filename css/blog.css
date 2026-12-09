@@ -554,7 +554,13 @@ body > .content > .wp-catlinks b { font-weight: normal; }
 	.wp-tabs li.spacer ~ li { display: none; }
 }
 @media screen and (max-width: 700px) {
-	body { padding: 0 10px; }
+	/* horizontal inset lives on .cl-page / .content so the logo aligns with research */
+	body { padding: 0; }
+	/* must live here: base .post-topbar padding is declared after retro.css import */
+	.cl-page.post-topbar {
+		padding-left: 10px;
+		padding-right: 10px;
+	}
 	.wrap { max-width: 100%; margin: 0; padding: 0; }
 	.front-matter-image { display: none; }
 	.katex-display {

@@ -69,13 +69,12 @@
             As someone who can be a bit of a perfectionist at times, I want to do justice to the work that I share publicly, and with this work sitting as one of the two major things that I have attributed to my résumé as an undergrad, I wanted this post to articulate plainly the answer to <i>'What did I actually do in that time?'</i>
         </p>
         <p>
-            Ultimately, I consider this post as a deliverable to myself of that work. Though, for the reader, my undergraduate advisor had this quote they often liked to use: "If you can't be a shining example, at least be a horrible warning", so for anyone looking to work on this particular problem themselves, perhaps you can see it as one of the two.
+            Ultimately, I consider this post as a deliverable to myself of that work. Though, for the reader, my undergraduate advisor had this quote they often liked to use: "If you can't be a shining example, at least be a horrible warning"; for anyone looking to work on this particular problem themselves, or just curious about this kind of work, perhaps you can see my attempt on a problem like this as one of the two.
         </p>
 
         <h2 id="introduction">Introduction</h2>
         <p>
-            Proteins serve as one of the fundamental building blocks of life, and serve a variety of purposes within any living organism. I don't want to spend much time on the biology, so I will leave it up to the discretion of the reader to
-            determine the exact processes in which you can find these proteins present, as there are many.
+            Proteins serve as one of the fundamental building blocks of life, and serve a variety of purposes within any living organism, a few of which will be outlined in the motivation of this work.
         </p>
         <p>
             Proteins exist as a chain of smaller molecules known as amino acids, which are held together by peptide bonds. What's interesting about proteins is that no matter how long this amino acid chain is, we can generally expect only 20
@@ -101,14 +100,14 @@
         </p>
         <h2 id="motivation">Motivation</h2>
         <p>
-            For most of my time as an undergraduate, I had worked in a lab in the Computer Science department at Kent State under Prof. Ruoming Jin, who was largely invested in AI at this time. This had given me a great opportunity to collaborate on this project with Prof. Chih-Chih Su at Case Western University, where I was responsible for getting the lab at Case Western started on generating novel proteins.
+            For most of my time as an undergraduate, I had worked in a lab in the Computer Science department at Kent State under Prof. Ruoming Jin, who was largely invested in AI at this time. This had given me a great opportunity to collaborate on this project with Dr. Chih-Chih Su at Case Western University, where I was responsible for getting the lab at Case Western started on generating novel proteins.
         </p>
         <p>
             To be specific, I was given a particular section of a protein that our newly generated protein should effectively be able to latch onto; we called this particular kind of protein a binder, which ties into why we would want to do something like this in the first place.
         </p>
         <h3>Checkpoint Kinase 1 (CHK-1) </h3>
         <p>
-            Checkpoint kinase 1 is a protein involved in what is known as the <i>Cell cycle checkpoint</i>, in plain terms, it is responsible for checking to make sure your cells do not have any damaged DNA, and repairing any damaged DNA that is found during cell division. Naturally, this is an incredibly important step for any eukaryote, as it is the step most important in cancer prevention.<sup class='wp-cite'><a href='#ref-4'>[4]</a></sup>
+            Checkpoint kinase 1 is a protein involved in what is known as the <i>Cell cycle checkpoint</i>, in plain terms, it is primarily responsible in checking to make sure your cells do not have any damaged DNA, and repairing any damaged DNA that is found during cell division. Naturally, this is an incredibly important step for any eukaryote, as it is a step most important in cancer prevention.<sup class='wp-cite'><a href='#ref-4'>[4]</a></sup>
         </p>
         <div class="figure">
             <img src="../image/proteins/chk1_pathway.svg" alt="Simplified ATR–Chk1 DNA-damage checkpoint pathway leading to G2/M arrest" style="width: 100%; display: block; margin: 0 auto; background: transparent;" />
@@ -193,7 +192,7 @@
                 </div>
             </div>
             <div class="caption">
-                <span class="caption-label">Figure 6.</span> Cryo-EM volume maps for the CP and C3 proteins (planar slices and a Z max-intensity projection). Each map is a single averaged 3D reconstruction, not a field of many particles in the sample. Maps courtesy of Chih-Chih Su’s lab, Department of Pharmacology, School of Medicine, Case Western University.
+                <span class="caption-label">Figure 6.</span> Cryo-EM volume maps for the CP and C3 proteins (planar slices and a Z max-intensity projection). Each map is a single averaged 3D reconstruction, not a field of many particles in the sample. Maps courtesy of Dr. Chih-Chih Su’s lab, Department of Pharmacology, School of Medicine, Case Western University.
             </div>
         </div>
         <p>
@@ -202,7 +201,7 @@
         <div class="figure">
             <img src="../image/proteins/cryoem_sample_geometry.png" alt="Cryo-EM sample geometry from the 3 mm grid down to particle dimensions in thin vitreous ice" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
             <div class="caption">
-                <span class="caption-label">Figure 7.</span> Geometry of a cryo-EM sample. <b>A</b> A ~3&nbsp;mm grid. <b>B</b> A square patch of carbon film with regular holes. <b>C</b> One hole (~1–3&nbsp;μm) containing suspended particles. <b>D</b> Cross-section of the thin supercooled vitreous ice layer (~300–400&nbsp;Å). <b>E</b> A representative particle from this dataset, ceruloplasmin (CP), at ~100&nbsp;Å across (typical protein sizes here are ~80–150&nbsp;Å — well below the ice thickness).
+                <span class="caption-label">Figure 7.</span> Geometry of a cryo-EM sample. <b>A</b> A ~3&nbsp;mm grid. <b>B</b> A square patch of carbon film with regular holes. <b>C</b> One hole (~1–3&nbsp;μm) containing suspended particles. <b>D</b> Cross-section of the thin supercooled vitreous ice layer (~300–400&nbsp;Å). <b>E</b> A representative particle from this dataset, ceruloplasmin (CP), at ~100&nbsp;Å across (typical protein sizes here are ~80–150&nbsp;Å, well below the ice thickness).
             </div>
         </div>
         <p>
@@ -302,7 +301,7 @@
         <div class="figure">
             <img src="../image/proteins/interaction_counts_2d.png" alt="2D neighbour counts versus CSR simulation across protein pairs and radii" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
             <div class="caption" style="margin-bottom: 1em;">
-                <span class="caption-label">Figure 11a.</span> 2D neighbour counts for the “exactly one neighbour” bin vs. a CSR simulation, at search radii $0.5$–$2$&nbsp;Å. Real counts (blue) sit on top of the simulated means (grey) for every ordered pair among \{C3, CP, Cx\}.
+                <span class="caption-label">Figure 11a.</span> 2D neighbour counts for the “exactly one neighbour” bin vs. a completely spatially random (CSR) simulation, at search radii $0.5$–$2$&nbsp;Å. Real counts (blue) sit on top of the simulated means (grey) for every ordered pair among C3, CP, and Cx.
             </div>
             <img src="../image/proteins/interaction_diff_heatmap_2d.svg" alt="Heatmap of 2D real minus simulation percentage-point differences" style="width: 100%; display: block; margin: 0 auto; background: #fff;" />
             <div class="caption">
@@ -379,7 +378,7 @@
         </p>
         <p>
             Ultimately, this problem seems to boil down to the fact that, experimentally, a single untilted exposure does not give a tomographic $z$ in any case.
-            Per-particle defocus can at best proxy relative height within a thin slab; local ice thickness, CTF-fit noise, and that missing $z$ conversion all mean ångström-accurate 3D neighbour distances, and therefore which pairs fall inside a ball of radius $r$, are not something this measurement can claim with confidence.
+            Per particle defocus can at best proxy relative height within a thin slab. Experimental factors like local ice thickness, CTF fit noise, and that missing $z$ conversion all mean ångström-accurate 3D neighbour distances, and therefore which pairs fall inside a ball of radius $r$, are not something this measurement can claim with confidence.
         </p>
 
         <h3>Related Work</h3>
@@ -391,18 +390,18 @@
         </p>
         <p>
             Again, on the experimental end, a closer physical route is cryogenic electron tomography.
-            With true 3D particle coordinates from tomograms one can compute the radial distribution function and the potential of mean force directly, and from spatial fluctuations recover these so-called Kirkwood–Buff integrals and $B_2$ — quantities that have been shown to match independent solution measurements such as analytical ultracentrifugation.<sup class='wp-cite'><a href='#ref-7'>[7]</a></sup>
-            In other words, cryo-ET can turn a point cloud into a pair interaction potential, which is what the untilted single-particle pipeline here never quite reaches.
+            With true 3D particle coordinates from tomograms one can compute the radial distribution function and the potential of mean force directly, and from spatial fluctuations recover these so-called Kirkwood–Buff integrals and $B_2$, quantities that have been shown to match independent solution measurements such as analytical ultracentrifugation.<sup class='wp-cite'><a href='#ref-7'>[7]</a></sup>
+            In other words, cryo-ET can turn a point cloud into a pair interaction potential, which is what the untilted single particle pipeline here seems to never quite reach.
         </p>
         <h2 id="conclusion">Conclusion</h2>
         <p>
-            To wrap things up, 'Is it possible to see proteins bind?': Yes, but not in the way that we had attempted to do so. I think the main issue with a majority of the analysis simply came from the fact that we do not have enough data about these proteins in this particular sample to determine whether or not proteins are actually interacting.
+            To wrap things up, 'Is it possible to see proteins bind?': Yes, but not I believe maybe not in the way that we had attempted to do so. I think the main issue with a majority of the analysis could have come from the fact that we do not have enough data about these proteins in this particular sample to determine whether or not proteins are actually interacting.
         </p>
         <p>
-            Given this, I do still think that as an undergraduate, the final statistical analysis did at least determine the fact that this method is too uncertain to say whether or not two particular proteins are interacting with one another. Now glossing over this work with the time spent learning physics under my belt, I can confidently say that this work was not in vain, and I am glad to be finally able to articulate this work in my own words.
+            Given this, I do still think that as an undergraduate, the final statistical analysis did at least determine the fact that my particular method is too uncertain to say whether or not two particular proteins are interacting with one another. Now glossing over this work with the time spent learning physics under my belt, I can confidently say that this work was not in vain, and I am glad to be finally able to articulate this work in my own words.
         </p>
         <p>
-            Interestingly enough, a report had actually been written for this work, though at this point reading back through, I feel as though back then I relied too heavily on AI to do a lot of the legwork, and just read as sloppy, and simply did not provide enough info about the scope of the work, and made it seem far more complicated than it actually was. If you want to get a good laugh at the report I will link it for you to read <a href="../work/Neighbor_Counting.pdf" target="_blank">here</a>, as I think it stands as a good marker for growth, and a warning to those who may rely too much on AI.
+            Interestingly enough, a report had actually been written for this work, though at this point reading back through, I feel as though back then I relied too heavily on AI to do a lot of the legwork, and just read as sloppy, and simply did not provide enough info about the scope of the work, on top of making it seem far more complicated than it actually was. If you want to get a good laugh, I will link it for you to read <a href="../work/Neighbor_Counting.pdf" target="_blank">here</a>, as I think it stands as a good marker for growth, and a warning to those who may rely too much on AI.
         </p>
     </div>
 

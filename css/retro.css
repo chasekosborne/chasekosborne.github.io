@@ -672,8 +672,18 @@ sup.wp-cite { font-size: 75%; line-height: 1; }
 	.wp-thumb.left { float: none; width: auto; max-width: 100%; margin: 0 0 16px; }
 	.cl-row .cl-desc { margin-left: 0; }
 }
+@media screen and (max-width: 700px) {
+	/* same horizontal inset on research, blog index, and posts */
+	.cl-page,
+	.cl-page.post-topbar {
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+	/* depth crumbs eat space on phones; drop them */
+	.cl-breadcrumbs { display: none; }
+}
 @media screen and (max-width: 600px) {
-	/* name on its own line; crumbs and links share the line below */
+	/* name on its own line; nav links share the line below */
 	.cl-header { row-gap: 4px; }
 	.cl-header .cl-logo { flex-basis: 100%; }
 }
